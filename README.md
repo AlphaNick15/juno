@@ -440,7 +440,7 @@ juno/
 >
 > Any unauthorized use constitutes a violation of applicable intellectual property and copyright laws.
 >
-> For licensing inquiries: nikhil.jha@bito.ai
+> For licensing inquiries: nikhiljha.9922@gmail.com
 
 ---
 
