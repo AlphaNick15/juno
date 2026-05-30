@@ -192,16 +192,33 @@ echo ""
 
 if ! docker compose up --build -d; then
   echo ""
-  echo -e "${RED}╔══════════════════════════════════════════════════════════════════╗${NC}"
-  echo -e "${RED}║  💥  Docker Compose failed to start                               ║${NC}"
-  echo -e "${RED}║                                                                   ║${NC}"
-  echo -e "${RED}║  Common causes:                                                   ║${NC}"
-  echo -e "${RED}║    • Docker Desktop ran out of memory — increase it in Settings   ║${NC}"
-  echo -e "${RED}║    • A port is now in use (re-run ./setup.sh to recheck)          ║${NC}"
-  echo -e "${RED}║    • Build error — see output above for the failing service       ║${NC}"
-  echo -e "${RED}║                                                                   ║${NC}"
-  echo -e "${RED}║  Full logs:  docker compose logs                                  ║${NC}"
-  echo -e "${RED}╚══════════════════════════════════════════════════════════════════╝${NC}"
+  # Check specifically for the DB password mismatch — most common cause
+  if docker compose logs backend 2>/dev/null | grep -q "InvalidPasswordError\|password authentication failed"; then
+    echo -e "${RED}╔══════════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${RED}║  🔑  Database password mismatch                                   ║${NC}"
+    echo -e "${RED}║                                                                   ║${NC}"
+    echo -e "${RED}║  Your .env has a different DB password than the existing          ║${NC}"
+    echo -e "${RED}║  Postgres volume. This happens when .env is regenerated           ║${NC}"
+    echo -e "${RED}║  after the database was already initialised.                      ║${NC}"
+    echo -e "${RED}║                                                                   ║${NC}"
+    echo -e "${RED}║  Fix (wipes all data and starts fresh):                           ║${NC}"
+    echo -e "${RED}║    docker compose down -v && ./setup.sh                           ║${NC}"
+    echo -e "${RED}║                                                                   ║${NC}"
+    echo -e "${RED}║  To keep your data instead, restore the old DB_PASSWORD           ║${NC}"
+    echo -e "${RED}║  in .env to match the existing volume.                            ║${NC}"
+    echo -e "${RED}╚══════════════════════════════════════════════════════════════════╝${NC}"
+  else
+    echo -e "${RED}╔══════════════════════════════════════════════════════════════════╗${NC}"
+    echo -e "${RED}║  💥  Docker Compose failed to start                               ║${NC}"
+    echo -e "${RED}║                                                                   ║${NC}"
+    echo -e "${RED}║  Common causes:                                                   ║${NC}"
+    echo -e "${RED}║    • Docker Desktop ran out of memory — increase it in Settings   ║${NC}"
+    echo -e "${RED}║    • A port is now in use (re-run ./setup.sh to recheck)          ║${NC}"
+    echo -e "${RED}║    • Build error — see output above for the failing service       ║${NC}"
+    echo -e "${RED}║                                                                   ║${NC}"
+    echo -e "${RED}║  Full logs:  docker compose logs                                  ║${NC}"
+    echo -e "${RED}╚══════════════════════════════════════════════════════════════════╝${NC}"
+  fi
   echo ""
   exit 1
 fi
@@ -218,15 +235,28 @@ until curl -sf http://localhost:8000/health > /dev/null 2>&1; do
   ELAPSED=$((ELAPSED + 3))
   if [[ $ELAPSED -ge $TIMEOUT ]]; then
     echo ""
-    echo -e "${RED}╔══════════════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${RED}║  ⏱  Backend did not become healthy within ${TIMEOUT}s               ║${NC}"
-    echo -e "${RED}║                                                                   ║${NC}"
-    echo -e "${RED}║  Diagnose:                                                        ║${NC}"
-    echo -e "${RED}║    docker compose logs backend                                    ║${NC}"
-    echo -e "${RED}║    docker compose ps                                               ║${NC}"
-    echo -e "${RED}║                                                                   ║${NC}"
-    echo -e "${RED}║  Once fixed, re-run ./setup.sh — it will skip completed steps.   ║${NC}"
-    echo -e "${RED}╚══════════════════════════════════════════════════════════════════╝${NC}"
+    if docker compose logs backend 2>/dev/null | grep -q "InvalidPasswordError\|password authentication failed"; then
+      echo -e "${RED}╔══════════════════════════════════════════════════════════════════╗${NC}"
+      echo -e "${RED}║  🔑  Database password mismatch                                   ║${NC}"
+      echo -e "${RED}║                                                                   ║${NC}"
+      echo -e "${RED}║  Your .env has a different DB password than the existing          ║${NC}"
+      echo -e "${RED}║  Postgres volume. Fix by wiping the old volume:                   ║${NC}"
+      echo -e "${RED}║                                                                   ║${NC}"
+      echo -e "${RED}║    docker compose down -v && ./setup.sh                           ║${NC}"
+      echo -e "${RED}║                                                                   ║${NC}"
+      echo -e "${RED}║  Warning: this deletes all stored data.                           ║${NC}"
+      echo -e "${RED}╚══════════════════════════════════════════════════════════════════╝${NC}"
+    else
+      echo -e "${RED}╔══════════════════════════════════════════════════════════════════╗${NC}"
+      echo -e "${RED}║  ⏱  Backend did not become healthy within ${TIMEOUT}s               ║${NC}"
+      echo -e "${RED}║                                                                   ║${NC}"
+      echo -e "${RED}║  Diagnose:                                                        ║${NC}"
+      echo -e "${RED}║    docker compose logs backend                                    ║${NC}"
+      echo -e "${RED}║    docker compose ps                                               ║${NC}"
+      echo -e "${RED}║                                                                   ║${NC}"
+      echo -e "${RED}║  Once fixed, re-run ./setup.sh — it will skip completed steps.   ║${NC}"
+      echo -e "${RED}╚══════════════════════════════════════════════════════════════════╝${NC}"
+    fi
     echo ""
     exit 1
   fi
