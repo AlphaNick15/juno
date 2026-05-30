@@ -112,7 +112,9 @@ step "Configuring environment"
 [[ -f .env.example ]] \
   || error ".env.example is missing. Cannot configure environment. Please restore it from the repository."
 
+FRESH_ENV=false
 if [[ ! -f .env ]]; then
+  FRESH_ENV=true
   cp .env.example .env
   echo ""
   echo -e "${YELLOW}  Configure AI Provider Keys — at least ONE is required${NC}"
@@ -160,6 +162,29 @@ if [[ ! -f .env ]]; then
   info  "WhatsApp: scan QR code in the UI after startup"
 else
   info ".env already exists — skipping configuration"
+fi
+
+# ── STALE VOLUME CHECK ────────────────────────────────────────────────────────
+# If .env was just created with fresh passwords but a postgres volume already
+# exists (e.g. cloned into a folder with the same name as a previous project),
+# the passwords will mismatch and the backend will fail to start.
+COMPOSE_PROJECT=$(basename "$SCRIPT_DIR" | tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:]_-')
+PG_VOLUME="${COMPOSE_PROJECT}_postgres_data"
+
+if [[ "$FRESH_ENV" == "true" ]] && docker volume inspect "$PG_VOLUME" >/dev/null 2>&1; then
+  echo ""
+  echo -e "${YELLOW}╔══════════════════════════════════════════════════════════════════╗${NC}"
+  echo -e "${YELLOW}║  ⚠️  Stale database volume detected                               ║${NC}"
+  echo -e "${YELLOW}║                                                                   ║${NC}"
+  echo -e "${YELLOW}║  A fresh .env was just generated with new passwords, but a        ║${NC}"
+  echo -e "${YELLOW}║  Postgres volume ($PG_VOLUME) already exists               ║${NC}"
+  echo -e "${YELLOW}║  with different credentials.                                      ║${NC}"
+  echo -e "${YELLOW}║                                                                   ║${NC}"
+  echo -e "${YELLOW}║  Auto-wiping stale volume so passwords match...                   ║${NC}"
+  echo -e "${YELLOW}╚══════════════════════════════════════════════════════════════════╝${NC}"
+  echo ""
+  docker compose down -v >/dev/null 2>&1 || true
+  success "Stale volume removed — will initialise fresh with new credentials"
 fi
 
 # ── 4. NPM LOCK FILES (required by 'npm ci' inside Docker) ───────────────────
