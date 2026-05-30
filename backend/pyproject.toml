@@ -1,0 +1,89 @@
+# ============================================================
+# JUNO — Backend pyproject.toml
+# © 2025 Nikhil Jha — PROPRIETARY & CONFIDENTIAL
+# ============================================================
+
+[project]
+name = "juno-backend"
+version = "1.0.0"
+description = "JUNO AI Agent Orchestration Platform — Backend"
+requires-python = ">=3.12"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.34,<1.0",
+    "python-multipart>=0.0.20",
+
+    # Validation & settings
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7,<3.0",
+    "python-dotenv>=1.0",
+
+    # AI / Agents
+    "crewai>=0.130,<1.0",
+    "crewai-tools>=0.38,<1.0",
+    "langchain-openai>=0.3,<1.0",
+    "langchain-anthropic>=0.3,<1.0",
+
+    # Database
+    "sqlalchemy[asyncio]>=2.0,<3.0",
+    "asyncpg>=0.30,<1.0",
+    "alembic>=1.14,<2.0",
+
+    # Redis / Tasks
+    "redis[hiredis]>=5.2,<6.0",
+    "celery[redis]>=5.4,<6.0",
+    "croniter>=2.0,<4.0",
+
+    # Channels
+    "httpx>=0.28,<1.0",
+    "cryptography>=44,<46",
+
+    # WebSocket / Real-time
+    "python-socketio>=5.11,<6.0",
+
+    # Security & Rate limiting
+    "slowapi>=0.1.9,<1.0",
+
+    # Utilities
+    "structlog>=24,<26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "httpx>=0.28",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "factory-boy>=3.3",
+    "testcontainers>=4.0",
+    "anyio>=4.0",
+    "asgi-lifespan>=2.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "--strict-markers -v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "ANN"]
+ignore = ["ANN101", "ANN102", "ANN401"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true

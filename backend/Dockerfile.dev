@@ -1,0 +1,22 @@
+# ============================================================
+# JUNO Backend — Development Dockerfile (hot reload)
+# © 2025 Nikhil Jha — PROPRIETARY & CONFIDENTIAL
+# ============================================================
+
+FROM python:3.12-slim
+WORKDIR /app
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir uv==0.5.20
+
+COPY pyproject.toml ./
+# Install with dev extras
+RUN uv pip install --system --no-cache ".[dev]"
+
+COPY . .
+
+EXPOSE 8000
+CMD ["uvicorn", "src.main:socket_app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

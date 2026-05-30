@@ -1,0 +1,153 @@
+# ============================================================
+# JUNO — Development Docker Compose (hot reload)
+# © 2025 Nikhil Jha — PROPRIETARY & CONFIDENTIAL
+# ============================================================
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-juno_db}
+      POSTGRES_USER: ${DB_USER:-juno}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-devpassword}
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-juno} -d ${DB_NAME:-juno_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - juno_net
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - juno_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${DB_USER:-juno}:${DB_PASSWORD:-devpassword}@postgres:5432/${DB_NAME:-juno_db}
+      REDIS_URL: redis://redis:6379/0
+      WHATSAPP_SERVICE_URL: http://whatsapp-service:3001
+      ENVIRONMENT: development
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/tests:/app/tests
+      - ./backend/alembic:/app/alembic
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn src.main:socket_app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - juno_net
+
+  celery-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${DB_USER:-juno}:${DB_PASSWORD:-devpassword}@postgres:5432/${DB_NAME:-juno_db}
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./backend/src:/app/src
+    command: celery -A src.scheduler.celery_app worker --loglevel=debug --concurrency=2 --autoreload
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A src.scheduler.celery_app inspect ping -t 5 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - juno_net
+
+  celery-beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${DB_USER:-juno}:${DB_PASSWORD:-devpassword}@postgres:5432/${DB_NAME:-juno_db}
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./backend/src:/app/src
+    command: celery -A src.scheduler.celery_app beat --loglevel=info
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - juno_net
+
+  whatsapp-service:
+    build:
+      context: ./whatsapp-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      WHATSAPP_SERVICE_SECRET: ${WHATSAPP_SERVICE_SECRET:-devsecret}
+      WHATSAPP_TRIGGER_WORD: ${WHATSAPP_TRIGGER_WORD:-@junobot}
+      PORT: 3001
+      NODE_ENV: development
+    ports:
+      - "3001:3001"
+    volumes:
+      - whatsapp_sessions_dev:/app/sessions
+      - ./whatsapp-service/index.js:/app/index.js
+    networks:
+      - juno_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    depends_on:
+      - backend
+    networks:
+      - juno_net
+
+volumes:
+  postgres_data_dev:
+  whatsapp_sessions_dev:
+
+networks:
+  juno_net:
+    driver: bridge

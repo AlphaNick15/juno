@@ -1,0 +1,25 @@
+{
+  "name": "juno-whatsapp-service",
+  "version": "1.0.0",
+  "description": "JUNO WhatsApp Bridge — Baileys microservice",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.0",
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "qrcode": "^1.5.3",
+    "pino": "^8.14.1",
+    "@hapi/boom": "^10.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,427 @@
+/* ============================================================
+   JUNO — Global Styles (Polished Dark Theme)
+   © 2025 Nikhil Jha — PROPRIETARY & CONFIDENTIAL
+   ============================================================ */
+
+/* Tailwind utilities — preflight disabled in tailwind.config.js */
+@tailwind components;
+@tailwind utilities;
+
+/* Angular Material pre-built theme */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* ── MDC Design Token Overrides (dark theme at the source) ─ */
+/*
+  Angular Material v18 uses MDC CSS custom properties as design tokens.
+  Overriding them here changes colors at the token level — more reliable
+  than fighting individual class selectors.
+*/
+:root {
+  /* ── Text field / form field labels ── */
+  --mdc-outlined-text-field-label-text-color:        #94a3b8;
+  --mdc-outlined-text-field-hover-label-text-color:  #cbd5e1;
+  --mdc-outlined-text-field-focus-label-text-color:  #60a5fa;
+  --mdc-outlined-text-field-input-text-color:        #f1f5f9;
+  --mdc-outlined-text-field-caret-color:             #60a5fa;
+  --mdc-outlined-text-field-placeholder-text-color:  #475569;
+  --mdc-outlined-text-field-outline-color:           #334155;
+  --mdc-outlined-text-field-hover-outline-color:     #475569;
+  --mdc-outlined-text-field-focus-outline-color:     #3b82f6;
+  --mdc-outlined-text-field-container-shape:         8px;
+  --mdc-outlined-text-field-disabled-label-text-color: #475569;
+
+  --mdc-filled-text-field-label-text-color:          #94a3b8;
+  --mdc-filled-text-field-hover-label-text-color:    #cbd5e1;
+  --mdc-filled-text-field-focus-label-text-color:    #60a5fa;
+  --mdc-filled-text-field-input-text-color:          #f1f5f9;
+  --mdc-filled-text-field-container-color:           #1e293b;
+
+  /* ── Tabs ── */
+  --mat-tab-header-inactive-label-text-color:        #64748b;
+  --mat-tab-header-active-label-text-color:          #60a5fa;
+  --mat-tab-header-inactive-hover-label-text-color:  #cbd5e1;
+  --mat-tab-header-inactive-focus-label-text-color:  #e2e8f0;
+  --mat-tab-header-active-hover-label-text-color:    #93c5fd;
+  --mat-tab-header-active-focus-label-text-color:    #93c5fd;
+
+  /* ── Select ── */
+  --mat-select-enabled-trigger-text-color:           #f1f5f9;
+  --mat-select-placeholder-text-color:               #64748b;
+  --mat-select-disabled-trigger-text-color:          #475569;
+  --mat-select-arrow-color:                          #64748b;
+  --mat-select-panel-background-color:               #1e293b;
+  --mat-option-label-text-color:                     #e2e8f0;
+  --mat-option-selected-state-label-text-color:      #93c5fd;
+  --mat-optgroup-label-text-color:                   #64748b;
+
+  /* ── Form field (mat-form-field wrapper) ── */
+  --mat-form-field-container-text-color:             #f1f5f9;
+  --mat-form-field-label-text-color:                 #94a3b8;
+  --mat-form-field-hint-text-color:                  #64748b;
+  --mat-form-field-error-text-color:                 #f87171;
+  --mat-form-field-container-height:                 56px;
+
+  /* ── Menu ── */
+  --mat-menu-item-label-text-color:                  #e2e8f0;
+  --mat-menu-item-icon-color:                        #94a3b8;
+  --mat-menu-container-color:                        #1e293b;
+  --mat-menu-item-hover-state-layer-color:           rgba(255,255,255,0.06);
+
+  /* ── List / nav-list ── */
+  --mdc-list-list-item-label-text-color:             #e2e8f0;
+  --mdc-list-list-item-supporting-text-color:        #94a3b8;
+  --mdc-list-list-item-leading-icon-color:           #94a3b8;
+  --mdc-list-list-item-hover-state-layer-color:      rgba(255,255,255,0.05);
+  --mdc-list-list-item-hover-label-text-color:       #f1f5f9;
+  --mdc-list-list-item-focus-state-layer-color:      rgba(59,130,246,0.1);
+
+  /* ── Slide toggle ── */
+  --mat-slide-toggle-label-text-color:               #e2e8f0;
+  --mat-slide-toggle-track-color:                    #334155;
+
+  /* ── Checkbox ── */
+  --mdc-checkbox-unselected-icon-color:              #64748b;
+  --mdc-checkbox-unselected-hover-icon-color:        #94a3b8;
+  --mdc-checkbox-label-text-color:                   #e2e8f0;
+  --mat-checkbox-label-text-color:                   #e2e8f0;
+
+  /* ── Chips ── */
+  --mdc-chip-label-text-color:                       #cbd5e1;
+  --mdc-chip-elevated-container-color:               #1e293b;
+  --mdc-chip-outline-color:                          #334155;
+
+  /* ── Card ── */
+  --mat-card-title-text-color:                       #f1f5f9;
+  --mat-card-subtitle-text-color:                    #94a3b8;
+
+  /* ── Dialog ── */
+  --mat-dialog-container-text-color:                 #f1f5f9;
+  --mdc-dialog-supporting-text-color:                #cbd5e1;
+  --mdc-dialog-subhead-color:                        #f1f5f9;
+
+  /* ── Tooltip ── */
+  --mdc-plain-tooltip-supporting-text-color:         #f1f5f9;
+  --mdc-plain-tooltip-container-color:               #334155;
+
+  /* ── Snackbar ── */
+  --mdc-snackbar-supporting-text-color:              #f1f5f9;
+  --mat-snack-bar-button-color:                      #60a5fa;
+
+  /* ── Progress ── */
+  --mdc-circular-progress-active-indicator-color:    #3b82f6;
+
+  /* ── Divider ── */
+  --mat-divider-color:                               #1e293b;
+
+  /* ── Button text colors ── */
+  --mdc-text-button-label-text-color:                #cbd5e1;
+  --mdc-outlined-button-label-text-color:            #cbd5e1;
+  --mdc-outlined-button-outline-color:               #334155;
+  --mdc-filled-button-label-text-color:              #ffffff;
+
+  /* ── Global surface/background ── */
+  --mat-app-background-color:                        #030712;
+  --mat-app-text-color:                              #f1f5f9;
+}
+
+/* ── Reset ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #030712;
+  color: #f1f5f9;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Material Icons ───────────────────────────────────────── */
+.material-icons,
+.mat-icon {
+  font-family: 'Material Icons' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1 !important;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  overflow: visible !important;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fix icon + text gap everywhere — when mat-icon is a sibling of text */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── App Shell ────────────────────────────────────────────── */
+.mat-drawer-container  { background: #030712 !important; color: #f1f5f9 !important; }
+.mat-drawer            { background: #0f172a !important; border-right: 1px solid #1e293b !important; }
+.mat-sidenav-content   { background: #030712 !important; }
+
+/* ── Cards ────────────────────────────────────────────────── */
+.mat-mdc-card {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.mat-mdc-card-title    { color: #f1f5f9 !important; font-weight: 600 !important; }
+.mat-mdc-card-subtitle { color: #94a3b8 !important; }
+.mat-mdc-card-content  { color: #cbd5e1 !important; }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.mat-mdc-raised-button.mat-primary  { background: #2563eb !important; color: #fff !important; }
+.mat-mdc-raised-button              { border-radius: 8px !important; }
+.mat-mdc-button                     { color: #94a3b8 !important; }
+.mat-mdc-icon-button                { color: #64748b !important; }
+.mat-mdc-icon-button:hover          { background: rgba(255,255,255,0.06) !important; color: #e2e8f0 !important; }
+.mat-mdc-stroked-button             { border-color: #334155 !important; color: #cbd5e1 !important; border-radius: 8px !important; }
+.mat-mdc-stroked-button:hover       { background: rgba(255,255,255,0.05) !important; }
+
+/* ── Form Fields ──────────────────────────────────────────── */
+.mdc-text-field {
+  background: #1e293b !important;
+  border-radius: 8px !important;
+}
+.mdc-text-field--outlined .mdc-notched-outline__leading,
+.mdc-text-field--outlined .mdc-notched-outline__notch,
+.mdc-text-field--outlined .mdc-notched-outline__trailing { border-color: #334155 !important; }
+.mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
+  .mdc-notched-outline__leading,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
+  .mdc-notched-outline__notch,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled):hover
+  .mdc-notched-outline__trailing { border-color: #475569 !important; }
+.mdc-text-field--focused .mdc-notched-outline__leading,
+.mdc-text-field--focused .mdc-notched-outline__notch,
+.mdc-text-field--focused .mdc-notched-outline__trailing { border-color: #3b82f6 !important; border-width: 2px !important; }
+.mat-mdc-form-field-label,
+.mdc-floating-label   { color: #64748b !important; }
+.mdc-floating-label--float-above { color: #60a5fa !important; }
+.mdc-text-field input,
+.mdc-text-field textarea,
+.mat-mdc-input-element { color: #f1f5f9 !important; caret-color: #60a5fa; }
+.mat-mdc-form-field-hint  { color: #475569 !important; }
+.mat-mdc-form-field-error { color: #f87171 !important; }
+
+/* ── Select ───────────────────────────────────────────────── */
+.mat-mdc-select-value           { color: #f1f5f9 !important; }
+.mat-mdc-select-arrow           { color: #64748b !important; }
+.mat-mdc-select-panel           { background: #1e293b !important; border: 1px solid #334155 !important; }
+.mat-mdc-option                 { color: #e2e8f0 !important; }
+.mat-mdc-option:hover           { background: rgba(59,130,246,0.12) !important; }
+.mat-mdc-option.mdc-list-item--selected { background: rgba(59,130,246,0.18) !important; color: #93c5fd !important; }
+.mat-mdc-optgroup-label         { color: #64748b !important; font-size: 11px; letter-spacing: 0.05em; }
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.mat-mdc-tab-group,
+.mat-mdc-tab-nav-bar  { background: transparent !important; }
+.mat-mdc-tab-header   { background: #0f172a !important; border-bottom: 1px solid #1e293b !important; border-radius: 12px 12px 0 0; }
+.mat-mdc-tab          { color: #64748b !important; min-width: 80px !important; }
+.mat-mdc-tab.mdc-tab--active { color: #60a5fa !important; font-weight: 600 !important; }
+.mdc-tab-indicator__content--underline { border-color: #3b82f6 !important; }
+.mat-mdc-tab-body-content { padding: 4px 0 !important; }
+
+/* ── Nav List / Sidenav ───────────────────────────────────── */
+.mat-mdc-nav-list .mat-mdc-list-item {
+  border-radius: 8px !important;
+  margin: 1px 8px !important;
+  color: #94a3b8 !important;
+  --mdc-list-list-item-hover-state-layer-opacity: 0;
+}
+.mat-mdc-nav-list .mat-mdc-list-item:hover {
+  background: rgba(255,255,255,0.05) !important;
+  color: #e2e8f0 !important;
+}
+.mat-mdc-nav-list .mat-mdc-list-item.nav-active {
+  background: rgba(59,130,246,0.15) !important;
+  color: #93c5fd !important;
+}
+.mat-mdc-list-item-title { color: inherit !important; font-size: 14px !important; }
+
+/* ── Menus ────────────────────────────────────────────────── */
+.mat-mdc-menu-panel  { background: #1e293b !important; border: 1px solid #334155 !important; border-radius: 10px !important; }
+.mat-mdc-menu-item   { color: #e2e8f0 !important; display: flex; align-items: center; gap: 8px; }
+.mat-mdc-menu-item:hover { background: rgba(255,255,255,0.06) !important; }
+.mat-mdc-menu-item .mat-icon { vertical-align: middle; margin-right: 0 !important; }
+
+/* ── Slide Toggle ─────────────────────────────────────────── */
+.mat-mdc-slide-toggle .mdc-switch:enabled .mdc-switch__track::after { background: #3b82f6 !important; }
+.mat-mdc-slide-toggle .mdc-label { color: #cbd5e1 !important; }
+
+/* ── Checkbox ─────────────────────────────────────────────── */
+.mdc-checkbox__background                           { border-color: #475569 !important; }
+.mdc-checkbox--selected .mdc-checkbox__background   { background: #3b82f6 !important; border-color: #3b82f6 !important; }
+
+/* ── Progress Spinner ─────────────────────────────────────── */
+.mat-mdc-progress-spinner circle { stroke: #3b82f6 !important; }
+
+/* ── Snackbar ─────────────────────────────────────────────── */
+.mdc-snackbar__surface {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+  border-radius: 10px !important;
+}
+.snack-success .mdc-snackbar__surface { background: #064e3b !important; border-color: #10b981 !important; }
+.snack-error   .mdc-snackbar__surface { background: #7f1d1d !important; border-color: #ef4444 !important; }
+
+/* ── Dialog ───────────────────────────────────────────────── */
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 16px !important;
+}
+
+/* ── Chips ────────────────────────────────────────────────── */
+.mat-mdc-chip { background: #1e293b !important; color: #cbd5e1 !important; border: 1px solid #334155 !important; }
+
+/* ── Divider ──────────────────────────────────────────────── */
+.mat-divider { border-color: #1e293b !important; }
+
+/* ── Tooltip ──────────────────────────────────────────────── */
+.mdc-tooltip__surface { background: #334155 !important; color: #f1f5f9 !important; font-size: 12px !important; border-radius: 6px !important; }
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: #0f172a; }
+::-webkit-scrollbar-thumb  { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ── Link reset ───────────────────────────────────────────── */
+a { text-decoration: none; }
+
+/* ── Status badges ────────────────────────────────────────── */
+.badge { display:inline-flex; align-items:center; padding:2px 8px; border-radius:9999px; font-size:11px; font-weight:600; line-height:1.6; }
+.badge-idle    { background:#064e3b; color:#6ee7b7; }
+.badge-running { background:#1e3a5f; color:#93c5fd; }
+.badge-error   { background:#7f1d1d; color:#fca5a5; }
+.badge-draft   { background:#1e293b; color:#94a3b8; }
+.badge-active  { background:#064e3b; color:#6ee7b7; }
+
+/* ── Reusable surface cards ───────────────────────────────── */
+.juno-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+/* ── Code / mono ──────────────────────────────────────────── */
+pre, code, .mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12px;
+}
+
+/* ── Catch-all: any remaining dark-on-light text in Material ─ */
+/* Floating labels (the animated label inside form fields) */
+.mdc-floating-label,
+.mat-mdc-floating-label,
+label.mdc-floating-label { color: #94a3b8 !important; }
+.mdc-floating-label--float-above,
+.mdc-text-field--focused .mdc-floating-label { color: #60a5fa !important; }
+
+/* Tab text labels */
+.mdc-tab__text-label { color: inherit !important; }
+.mat-mdc-tab .mdc-tab__text-label { color: #64748b !important; }
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label { color: #60a5fa !important; font-weight: 600 !important; }
+
+/* Slide toggle label */
+.mat-mdc-slide-toggle label,
+.mat-mdc-slide-toggle .mdc-label { color: #e2e8f0 !important; }
+
+/* Checkbox label */
+.mat-mdc-checkbox label,
+.mat-mdc-checkbox .mdc-label { color: #e2e8f0 !important; }
+
+/* Radio button label */
+.mat-mdc-radio-button label { color: #e2e8f0 !important; }
+
+/* Input placeholder */
+input::placeholder,
+textarea::placeholder { color: #475569 !important; }
+
+/* mat-hint below form fields */
+.mat-mdc-form-field-hint { color: #64748b !important; }
+
+/* mat-error */
+.mat-mdc-form-field-error { color: #f87171 !important; }
+
+/* mat-label when static (not floating) */
+.mat-mdc-form-field .mat-mdc-floating-label { color: #94a3b8 !important; }
+
+/* Select value text */
+.mat-mdc-select-value-text,
+.mat-mdc-select-placeholder { color: #f1f5f9 !important; }
+.mat-mdc-select-placeholder { color: #64748b !important; }
+
+/* Option text in dropdown */
+.mat-mdc-option .mdc-list-item__primary-text { color: #e2e8f0 !important; }
+.mat-mdc-optgroup-label .mdc-list-item__primary-text { color: #64748b !important; }
+
+/* Dialog title and content */
+.mat-mdc-dialog-title { color: #f1f5f9 !important; }
+.mat-mdc-dialog-content { color: #cbd5e1 !important; }
+.mat-mdc-dialog-actions { border-top: 1px solid #1e293b !important; }
+
+/* Snackbar action button */
+.mat-mdc-snack-bar-action { color: #60a5fa !important; }
+
+/* Expansion panel */
+.mat-expansion-panel { background: #0f172a !important; color: #e2e8f0 !important; }
+.mat-expansion-panel-header-title { color: #f1f5f9 !important; }
+.mat-expansion-panel-header-description { color: #94a3b8 !important; }
+
+/* Paginator */
+.mat-mdc-paginator { background: #0f172a !important; color: #94a3b8 !important; }
+
+/* Table */
+.mat-mdc-table { background: #0f172a !important; }
+.mat-mdc-header-cell { color: #94a3b8 !important; border-bottom-color: #1e293b !important; }
+.mat-mdc-cell { color: #e2e8f0 !important; border-bottom-color: #1e293b !important; }
+.mat-mdc-row:hover .mat-mdc-cell { background: rgba(255,255,255,0.03) !important; }
+
+/* Sort header */
+.mat-sort-header-arrow { color: #60a5fa !important; }
+
+/* Progress bar */
+.mat-mdc-progress-bar { background: #1e293b !important; }
+.mdc-linear-progress__bar-inner { border-color: #3b82f6 !important; }
+
+/* Spinner text */
+.mat-mdc-progress-spinner circle,
+.mat-mdc-spinner circle { stroke: #3b82f6 !important; }
+
+/* Badge */
+.mat-badge-content { background: #3b82f6 !important; color: #fff !important; }
+
+/* Icon button ripple */
+.mat-mdc-icon-button .mat-mdc-button-ripple { display: none; }
+
+/* Button ripple (subtle) */
+.mat-mdc-button .mat-ripple-element,
+.mat-mdc-raised-button .mat-ripple-element { background: rgba(255,255,255,0.1) !important; }
+
+/* Active state layer on focused items */
+.mat-mdc-option.mat-mdc-option-active { background: rgba(59,130,246,0.15) !important; }
+
+/* Ensure all text inside Material components defaults to light */
+.mat-mdc-form-field,
+.mat-mdc-tab-group,
+.mat-mdc-select,
+.mat-mdc-card { color: #e2e8f0; }

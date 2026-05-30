@@ -1,0 +1,11 @@
+# ============================================================
+# JUNO Frontend — Development Dockerfile (hot reload)
+# © 2025 Nikhil Jha — PROPRIETARY & CONFIDENTIAL
+# ============================================================
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+EXPOSE 4200
+CMD ["npm", "start", "--", "--host", "0.0.0.0", "--poll", "500", "--disable-host-check"]

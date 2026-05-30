@@ -1,0 +1,60 @@
+# JUNO AI Orchestration Platform
+# © 2025 Nikhil Jha — Proprietary & Confidential
+
+# Environment
+.env
+.env.local
+.env.production
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+
+# uv
+uv.lock
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+*.js.map
+npm-debug.log*
+yarn-debug.log*
+
+# WhatsApp sessions (contain auth credentials)
+whatsapp-service/sessions/
+
+# Docker
+.dockerignore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Demo assets (large files)
+docs/demo.mp4
